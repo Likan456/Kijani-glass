@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kijani Glass | Repurposed Bottle Drinking Glasses & Custom Engraving</title>
+  
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* --- Root Variables & Base Setup --- */
+    :root {
+      --primary: #0f382c;        /* Deep Bottle Green */
+      --primary-light: #1f5f4c;
+      --accent: #20b2aa;         /* Light Sea Green Accent */
+      --bg-dark: #0b1311;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --text-main: #f0f4f3;
+      --text-muted: #a0b2ad;
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-bg: rgba(15, 56, 44, 0.35);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+    }
+
+    /* --- Layout Structure --- */
+    .section {
+      padding: 80px 10%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* --- Navbar --- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 19, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 400;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: var(--bg-dark);
+    }
+
+    .primary-btn:hover {
+      background: #2ccfbf;
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-card);
+      border-color: var(--accent);
+    }
+
+    /* --- Hero Section --- */
+    .hero-section {
+      padding: 160px 10% 100px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      background: radial-gradient(circle at 80% 20%, rgba(32, 178, 170, 0.15) 0%, transparent 50%);
+    }
+
+    .badge {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin: 20px 0;
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    /* --- Visual Glass Card --- */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .hero-img-container {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      background: #152520;
+    }
+
+    .hero-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- Product Filters & Grid --- */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: var(--bg-dark);
+      border-color: var(--accent);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card-img-wrapper {
+      height: 240px;
+      overflow: hidden;
+      background: #152520;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .product-card:hover .card-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .card-info {
+      padding: 20px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-info h3 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+    }
+
+    .card-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* --- Services --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: left;
+    }
+
+    .service-card i {
+      color: var(--accent);
+      width: 32px;
+      height: 32px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* --- Contact Form --- */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      padding: 30px;
+      border-radius: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, 
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .feedback-message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 40px 10%;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">KIJANI<span>GLASS</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#products">Creations</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact" class="btn-nav">Order Custom</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero-section">
+    <div class="hero-content">
+      <span class="badge">100% Repurposed Alcohol Bottles</span>
+      <h1>Handcrafted Drinking Glasses From Reclaimed Bottles</h1>
+      <p>We transform discarded wine, whiskey, gin, and spirit bottles into premium drinking glasses, custom rocks glasses, and bespoke vases—cut and flame-polished for daily use.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn primary-btn">Explore Gallery</a>
+        <a href="#contact" class="btn secondary-btn">Custom Order</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glass-card hero-card">
+        <div class="hero-img-container">
+          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Repurposed Alcohol Bottle Drinking Glass">
+        </div>
+        <h3>Artisan Bottle Upcycling</h3>
+        <p>Diamond-beveled rims and flame-smooth edges engineered for luxury sipping.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products Section -->
+  <section id="products" class="section">
+    <div class="section-header">
+      <h2>Handcrafted Collections</h2>
+      <p>Explore highball, rocks, and cocktail drinking glasses crafted directly from iconic alcohol bottles.</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="glasses">Drinking Glasses</button>
+      <button class="filter-btn" data-filter="vases">Vases & Pots</button>
+      <button class="filter-btn" data-filter="engraved">Engraved Pieces</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="product-grid">
+      <!-- Drinking Glass 1: Wine Bottle Cut -->
+      <div class="product-card" data-category="glasses">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1572119865084-43c285814d63?auto=format&fit=crop&w=800&q=80" alt="Repurposed Wine Bottle Drinking Glass">
+        </div>
+        <div class="card-info">
+          <span class="tag">Drinking Glass</span>
+          <h3>Wine Bottle Highball Glass</h3>
+          <p>Precision cut from green and amber wine bottles, sanded and flame-polished for smooth daily drinking.</p>
+        </div>
+      </div>
+
+      <!-- Drinking Glass 2: Whiskey/Liquor Cut -->
+      <div class="product-card" data-category="glasses">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=800&q=80" alt="Recycled Spirit Bottle Cocktail Glass">
+        </div>
+        <div class="card-info">
+          <span class="tag">Drinking Glass</span>
+          <h3>Spirit Bottle Lowball Glass</h3>
+          <p>Heavy-bottomed rocks glasses repurposed from thick liquor and whiskey bottles.</p>
+        </div>
+      </div>
+
+      <!-- Vase 1 -->
+      <div class="product-card" data-category="vases">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80" alt="Angular Cut Liquor Bottle Vase">
+        </div>
+        <div class="card-info">
+          <span class="tag">Vase</span>
+          <h3>Angular Cut Bottle Vase</h3>
+          <p>Custom diagonal and straight-cut bottle bases crafted for fresh florals or hydroponic plants.</p>
+        </div>
+      </div>
+
+      <!-- Engraved Custom Glass -->
+      <div class="product-card" data-category="engraved">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=800&q=80" alt="Custom Engraved Repurposed Glass">
+        </div>
+        <div class="card-info">
+          <span class="tag">Custom Engraved</span>
+          <h3>Personalized Monogram Glass</h3>
+          <p>Custom etched brand logos, initials, or celebratory dates directly on repurposed alcohol bottles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Do / Services -->
+  <section id="services" class="section">
+    <div class="section-header">
+      <h2>Our Repurposing Services</h2>
+      <p>Tailored solutions according to your desired bottle sources and design specifications.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <i data-lucide="scissors"></i>
+        <h3>Custom Bottle Cutting & Beveling</h3>
+        <p>We cut wine, gin, vodka, and whiskey bottles to specified fluid capacities (e.g. 10oz, 12oz, 16oz highballs).</p>
+      </div>
+
+      <div class="service-card">
+        <i data-lucide="pen-tool"></i>
+        <h3>Laser & Hand Etching</h3>
+        <p>Personalize drinking glasses with corporate logos, initials, event dates, or custom artwork.</p>
+      </div>
+
+      <div class="service-card">
+        <i data-lucide="recycle"></i>
+        <h3>Your Bottle, Upcycled</h3>
+        <p>Send us your special celebratory wine or whiskey bottles and we'll craft them into lasting drinking glass sets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Request Form -->
+  <section id="contact" class="section">
+    <div class="section-header">
+      <h2>Request a Custom Batch</h2>
+      <p>Specify the bottle type (e.g., green wine, whiskey, vodka), height, or custom etching requirements.</p>
+    </div>
+
+    <form id="contactForm" class="contact-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email / Phone</label>
+        <input type="text" id="email" required placeholder="contact@example.com">
+      </div>
+      <div class="form-group">
+        <label for="service-type">Product Needed</label>
+        <select id="service-type">
+          <option value="glasses">Cut Bottle Drinking Glasses (Wine/Liquor)</option>
+          <option value="vases">Vases / Plant Containers</option>
+          <option value="engraving">Custom Engraving (Logo/Name)</option>
+          <option value="custom">Bring Your Own Bottle Request</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Design Specifications</label>
+        <textarea id="message" rows="4" required placeholder="Specify bottle type (e.g., Jameson, Wine, Gin), height, quantity, or engraving details..."></textarea>
+      </div>
+      <button type="submit" class="btn primary-btn btn-block">Submit Custom Order Request</button>
+      <div id="formFeedback" class="feedback-message"></div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Kijani Glass. Sustainable Craftsmanship & Reclaimed Glassware.</p>
+  </footer>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Filter Logic for Gallery
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const productCards = document.querySelectorAll(".product-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const selectedFilter = button.getAttribute("data-filter");
+
+          productCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-category");
+            if (selectedFilter === "all" || cardCategory === selectedFilter) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // Simple Form Handler
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          formFeedback.style.color = "#20b2aa";
+          formFeedback.textContent = "Thank you! We have received your custom order request and will get back to you shortly.";
+          contactForm.reset();
+          setTimeout(() => {
+            formFeedback.textContent = "";
+          }, 4000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
